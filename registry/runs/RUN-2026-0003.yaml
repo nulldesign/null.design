@@ -20,6 +20,7 @@ artifacts:
   - src/app/168/ (draft page; noindex, absent from navigation and sitemap)
   - src/lib/week.ts (+ tests)
   - "src/lib/registry.ts lastCompleteRun (+ tests): the index and process pages now cite the latest complete run, so an open run is never credited with work it did not do"
+  - "branch fix/phone-overflow: header navigation, code blocks and long identifiers no longer widen the page on phones"
 critiques:
   - "No Critic pass yet. The Builder checked its own work; a separate review is still owed before publication."
 human_decisions:
@@ -27,7 +28,8 @@ human_decisions:
   - { decision: "Name the agent part 168 Desk (168 Operator rejected: too close to ND-001, Null Operator)", outcome: approved, date: "2026-12-26" }
   - { decision: "Add 168 Learn as a part", outcome: approved, date: "2026-12-26" }
   - { decision: "Prepare the page as a draft branch", outcome: approved, date: "2026-12-26" }
-  - { decision: "Push publish/ND-P05 to the public repository, which makes the name public", outcome: pending, date: null }
+  - { decision: "Push publish/ND-P05 to the public repository, which makes the name public", outcome: approved, date: "2026-12-26" }
+  - { decision: "Fix sideways scrolling on phones and push it as its own branch, fix/phone-overflow", outcome: approved, date: "2026-12-26" }
   - { decision: "Merge publish/ND-P05 to main and publish the page", outcome: pending, date: null }
 result:
   commit: null
