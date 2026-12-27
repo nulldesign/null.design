@@ -1,0 +1,133 @@
+.field {
+  display: grid;
+  gap: 3px;
+  grid-template-columns: 2.5rem repeat(24, minmax(0, 1fr));
+  grid-template-rows: 1rem repeat(7, auto);
+}
+
+.hour {
+  grid-row: 1;
+  grid-column: calc(var(--h) + 2);
+}
+
+.day {
+  grid-column: 1;
+  grid-row: calc(var(--d) + 2);
+  align-self: center;
+}
+
+.cell {
+  grid-row: calc(var(--d) + 2);
+  grid-column: calc(var(--h) + 2);
+  aspect-ratio: 1;
+  border: 1px solid var(--rule);
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.cell[data-dim] {
+  opacity: 0.14;
+}
+
+.sleep {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.training {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.food {
+  background: #85857d;
+  border-color: #85857d;
+}
+
+.work {
+  border-color: var(--ink-3);
+  background: repeating-linear-gradient(135deg, var(--ink-3) 0 1px, transparent 1px 4px);
+}
+
+.open {
+  background: transparent;
+}
+
+.totals {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.total {
+  padding: 0.75rem 0.75rem 0.75rem 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.total b {
+  display: block;
+  font-weight: 500;
+  font-size: 1.75rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.total span {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+
+.total i {
+  flex: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-width: 1px;
+  border-style: solid;
+}
+
+.total i.open {
+  border-color: var(--ink-3);
+}
+
+.total[aria-pressed="true"] span {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Days become columns so each hour stays large enough to tap. */
+@media (max-width: 759px) {
+  .field {
+    grid-template-columns: 1.6rem repeat(7, minmax(0, 1fr));
+    grid-template-rows: 1rem repeat(24, 1.5rem);
+  }
+
+  .hour {
+    grid-column: 1;
+    grid-row: calc(var(--h) + 2);
+    align-self: center;
+  }
+
+  .day {
+    grid-row: 1;
+    grid-column: calc(var(--d) + 2);
+    text-align: center;
+  }
+
+  .cell {
+    grid-column: calc(var(--d) + 2);
+    grid-row: calc(var(--h) + 2);
+    aspect-ratio: auto;
+  }
+
+  .totals {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

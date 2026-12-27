@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getRegistry } from "@/lib/registry";
+import { getRegistry, lastCompleteRun } from "@/lib/registry";
 import { hasContent } from "@/lib/content";
 import { Page, Section } from "@/components/site";
 import { Flow, ProgramCard, ProjectCard, isPublished } from "@/components/registry-views";
@@ -11,7 +11,7 @@ export default function Home() {
     .filter((p) => p.visibility === "public" && p.publication.featured)
     .sort((a, b) => (a.publication.order ?? 99) - (b.publication.order ?? 99));
   const programs = reg.programs.filter((p) => p.visibility === "public" && p.publication.featured);
-  const run = reg.runs.at(-1);
+  const run = lastCompleteRun(reg.runs);
   const dispatches = (role: string) => run?.roles.filter((r) => r.role === role).length ?? 0;
 
   return (

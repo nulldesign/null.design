@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getRegistry } from "@/lib/registry";
+import { getRegistry, lastCompleteRun } from "@/lib/registry";
 import { Page, PageTitle, Section } from "@/components/site";
 import { Flow } from "@/components/registry-views";
 import { Stamp } from "@/components/marks";
@@ -32,7 +32,7 @@ const HUMAN = [
 
 export default function ProcessPage() {
   const reg = getRegistry();
-  const run = reg.runs.at(-1);
+  const run = lastCompleteRun(reg.runs);
 
   return (
     <Page>

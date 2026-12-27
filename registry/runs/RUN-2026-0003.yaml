@@ -1,0 +1,37 @@
+id: RUN-2026-0003
+date: "2026-12-26"
+title: Null 168 — candidate record and draft page
+trigger: "manual — human director chose the name and asked for a draft branch"
+human_director: Willie Avendano
+status: running
+inputs:
+  - the existing private tools behind each part (read-only, for what they do; no records copied)
+  - registry, site components and AGENTS.md
+tools:
+  - git
+  - vitest
+  - next build
+  - browser screenshots
+roles:
+  - { role: Operator, agent: "Claude Opus 5.6 (Claude Code)", scope: "plan, page copy, registry and run records" }
+  - { role: Builder, agent: "Claude Opus 5.6 (Claude Code)", scope: "src/lib/week.ts with tests, the hour grid, src/app/168" }
+artifacts:
+  - registry/products/ND-P05.yaml (candidate, internal)
+  - src/app/168/ (draft page; noindex, absent from navigation and sitemap)
+  - src/lib/week.ts (+ tests)
+  - "src/lib/registry.ts lastCompleteRun (+ tests): the index and process pages now cite the latest complete run, so an open run is never credited with work it did not do"
+critiques:
+  - "No Critic pass yet. The Builder checked its own work; a separate review is still owed before publication."
+human_decisions:
+  - { decision: "Name the product Null 168", outcome: approved, date: "2026-12-26" }
+  - { decision: "Name the agent part 168 Desk (168 Operator rejected: too close to ND-001, Null Operator)", outcome: approved, date: "2026-12-26" }
+  - { decision: "Add 168 Learn as a part", outcome: approved, date: "2026-12-26" }
+  - { decision: "Prepare the page as a draft branch", outcome: approved, date: "2026-12-26" }
+  - { decision: "Push publish/ND-P05 to the public repository, which makes the name public", outcome: pending, date: null }
+  - { decision: "Merge publish/ND-P05 to main and publish the page", outcome: pending, date: null }
+result:
+  commit: null
+  publication: null
+notes: >-
+  RUN-2026-0002 is open on its own unmerged branch, so this run takes the next
+  number. All data shown on the page is sample data and labelled as such.

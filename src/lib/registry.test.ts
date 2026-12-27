@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { loadRegistry, validateRegistry, type Registry } from "./registry";
+import { lastCompleteRun, loadRegistry, validateRegistry, type Registry } from "./registry";
 
 const project = (over: Record<string, unknown> = {}) => ({
   id: "ND-001",
@@ -155,5 +155,15 @@ describe("validateRegistry", () => {
     );
     const problems = validateRegistry(loadRegistry(dir));
     expect(problems.some((p) => /ND-002/.test(p) && /DO NOT PUBLISH/.test(p))).toBe(true);
+  });
+});
+
+describe("lastCompleteRun", () => {
+  it("skips a newer run that is still open", () => {
+    const dir = fixture((d) => {
+      writeYaml(d, "runs/RUN-2026-0001.yaml", { ...run(), status: "complete" });
+      writeYaml(d, "runs/RUN-2026-0002.yaml", { ...run(), id: "RUN-2026-0002", status: "running" });
+    });
+    expect(lastCompleteRun(loadRegistry(dir).runs)?.id).toBe("RUN-2026-0001");
   });
 });

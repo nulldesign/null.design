@@ -1,0 +1,24 @@
+id: ND-P05
+code: ND-KIT-002
+title: Null 168
+slug: null-168
+family: Software
+status: candidate
+visibility: internal
+summary: >-
+  Small self-hosted tools for staying fit and keeping a week in order. A week
+  has 168 hours; each part handles one job in it, keeps plain records on the
+  owner's machine, and asks before it changes anything.
+derived_from: []
+contents:
+  - 168 Body — a training plan as one file, checked before it is used
+  - 168 Week — a few countable goals, scored as a won or lost week
+  - 168 Learn — research notes in which every finding is traced to its source
+  - 168 Desk — an agent that reads the other parts and says what matters today
+revenue_model: null
+maintenance: "[placeholder: not decided]"
+launch_requires:
+  - public versions of each part built from clean copies, with no personal records or history
+  - a trademark search on the name
+  - a licence decision for each part
+  - one person other than the author running it from the README alone

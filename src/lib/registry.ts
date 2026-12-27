@@ -127,6 +127,11 @@ export function loadRegistry(root: string): Registry {
   return { projects, programs, products, runs, byId, projectBySlug, programBySlug, files };
 }
 
+/** The latest finished run. An open run is never credited with the published site. */
+export function lastCompleteRun(runs: RunRecord[]): RunRecord | undefined {
+  return runs.filter((run) => run.status === "complete").at(-1);
+}
+
 function compareIds<T extends { id: string }>(left: T, right: T): number {
   return left.id < right.id ? -1 : left.id > right.id ? 1 : 0;
 }
