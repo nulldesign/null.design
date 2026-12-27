@@ -30,6 +30,7 @@ human_decisions:
   - { decision: "Prepare the page as a draft branch", outcome: approved, date: "2026-12-26" }
   - { decision: "Push publish/ND-P05 to the public repository, which makes the name public", outcome: approved, date: "2026-12-26" }
   - { decision: "Fix sideways scrolling on phones and push it as its own branch, fix/phone-overflow", outcome: approved, date: "2026-12-26" }
+  - { decision: "Open a pull request for fix/phone-overflow and merge it to main", outcome: approved, date: "2026-12-26" }
   - { decision: "Merge publish/ND-P05 to main and publish the page", outcome: pending, date: null }
 result:
   commit: null
