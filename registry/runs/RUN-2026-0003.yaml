@@ -17,7 +17,8 @@ roles:
   - { role: Builder, agent: "Claude Opus 5.6 (Claude Code)", scope: "src/lib/week.ts with tests, the hour grid, src/app/168" }
 artifacts:
   - registry/products/ND-P05.yaml (candidate, internal)
-  - src/app/168/ (draft page; noindex, absent from navigation and sitemap)
+  - src/app/168/ (draft page; noindex, absent from navigation and sitemap; look.module.css holds the product look)
+  - "github.com/nulldesign/null.design pull request #3 (phone fix), merged to main"
   - src/lib/week.ts (+ tests)
   - "src/lib/registry.ts lastCompleteRun (+ tests): the index and process pages now cite the latest complete run, so an open run is never credited with work it did not do"
   - "branch fix/phone-overflow: header navigation, code blocks and long identifiers no longer widen the page on phones"
@@ -31,6 +32,7 @@ human_decisions:
   - { decision: "Push publish/ND-P05 to the public repository, which makes the name public", outcome: approved, date: "2026-12-26" }
   - { decision: "Fix sideways scrolling on phones and push it as its own branch, fix/phone-overflow", outcome: approved, date: "2026-12-26" }
   - { decision: "Open a pull request for fix/phone-overflow and merge it to main", outcome: approved, date: "2026-12-26" }
+  - { decision: "Carry the design language of the apps in use into the public page: their typefaces and season colours replace the site's type and single accent on /168 only", outcome: approved, date: "2026-12-26" }
   - { decision: "Merge publish/ND-P05 to main and publish the page", outcome: pending, date: null }
 result:
   commit: null

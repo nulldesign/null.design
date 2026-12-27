@@ -1,0 +1,224 @@
+/* The null 168 look, carried over from the apps in use. It replaces the site's tokens inside this page only.
+   Colour names the season. Red marks a decision and nothing else. Thick is earned, thin is still to come. */
+.look {
+  --paper: #f7f7f4;
+  --paper-2: #f7f7f4;
+  --ink: #141412;
+  --ink-2: #5f5e57;
+  --ink-3: #5f5e57;
+  --edge: #85847b;
+  --rule: #dcdbd4;
+  --rule-strong: #141412;
+  --signal: #e8352a;
+  --block: #17693f;
+  --on-block: #ffffff;
+  --on-block-quiet: #d9ebe0;
+  --accent: #17693f;
+  --on-accent: #ffffff;
+  --font-plex-sans: var(--font-archivo);
+  --font-plex-mono: var(--font-fragment-mono);
+
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+}
+
+.look:has(input[value="summer"]:checked) {
+  --block: #f2aa1f;
+  --on-block: #141412;
+  --on-block-quiet: #3f2e0a;
+  --accent: #cc7700;
+  --on-accent: #141412;
+}
+
+.look:has(input[value="fall"]:checked) {
+  --block: #4b3f9f;
+  --on-block-quiet: #dfdbf6;
+  --accent: #5548b0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .look {
+    --paper: #141412;
+    --paper-2: #141412;
+    --ink: #f1f0ea;
+    --ink-2: #a5a49b;
+    --ink-3: #a5a49b;
+    --edge: #7d7c73;
+    --rule: #33322e;
+    --rule-strong: #f1f0ea;
+    --block: #17603b;
+    --on-block-quiet: #d3e6da;
+    --accent: #5fb587;
+    --on-accent: #141412;
+  }
+
+  .look:has(input[value="summer"]:checked) {
+    --block: #d4931f;
+    --on-block-quiet: #33260a;
+    --accent: #eba53e;
+  }
+
+  .look:has(input[value="fall"]:checked) {
+    --block: #463a9c;
+    --on-block-quiet: #dcd8f5;
+    --accent: #a99ff2;
+    --on-accent: #141412;
+  }
+}
+
+.look h2,
+.look h3 {
+  font-weight: 750;
+  font-stretch: 118%;
+  letter-spacing: -0.025em;
+}
+
+/* The season as its paper. */
+.surface {
+  --paper: var(--block);
+  --ink: var(--on-block);
+  --ink-2: var(--on-block-quiet);
+  --ink-3: var(--on-block-quiet);
+  --edge: var(--on-block-quiet);
+  --accent: var(--on-block);
+  --rule: color-mix(in srgb, var(--on-block) 30%, var(--block));
+
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.name {
+  margin-left: -0.045em;
+  font-size: clamp(4.25rem, 21.5vw, 19rem);
+  font-weight: 750;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+}
+
+.big {
+  margin-left: -0.045em;
+  font-size: 7.5rem;
+  font-weight: 750;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+}
+
+.words {
+  font-size: 3.25rem;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.bar {
+  position: relative;
+  height: 22px;
+}
+
+.bar::before {
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: var(--edge);
+  content: "";
+}
+
+.fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--accent);
+}
+
+.post {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  width: 4px;
+  margin-left: -2px;
+  background: var(--ink);
+  box-shadow: 0 0 0 3px var(--paper);
+}
+
+.label {
+  position: relative;
+  height: 1.25rem;
+  margin-top: 0.55rem;
+  font-size: 0.875rem;
+}
+
+.label span {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.pips {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 12px;
+}
+
+.pips i {
+  width: 28px;
+  height: 3px;
+  background: var(--edge);
+}
+
+.pips i[data-on] {
+  height: 12px;
+  background: var(--accent);
+}
+
+.gate {
+  position: relative;
+  padding-left: 17px;
+}
+
+.gate::before {
+  position: absolute;
+  inset: 2px auto 2px 0;
+  width: 5px;
+  background: var(--signal);
+  content: "";
+}
+
+.notNull {
+  box-shadow: inset 0 -3px var(--accent);
+}
+
+.seasons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.seasons label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--ink-2);
+}
+
+.seasons input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.seasons label:has(:checked) {
+  color: var(--ink);
+  font-weight: 750;
+  font-stretch: 112%;
+  box-shadow: inset 0 -5px var(--ink);
+}
+
+.seasons label:has(:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
