@@ -12,7 +12,7 @@ export const NAV = [
 export function Header() {
   return (
     <header className="border-b border-rule">
-      <div className="mx-auto flex max-w-[88rem] items-baseline justify-between gap-6 px-[var(--gutter)] py-4">
+      <div className="mx-auto flex max-w-[88rem] flex-wrap items-baseline justify-between gap-x-6 gap-y-2 px-[var(--gutter)] py-4">
         <div className="flex items-baseline gap-4">
           <Wordmark />
           <span className="meta hidden sm:inline">independent computational studio</span>

@@ -96,6 +96,12 @@ summary:focus-visible {
   }
 }
 
+/* Grid columns may shrink below their content, so a wide code block scrolls
+   inside its column instead of widening the page. */
+.grid > * {
+  min-width: 0;
+}
+
 /* ── Typographic primitives ─────────────────────────────────── */
 
 .meta {
@@ -235,6 +241,7 @@ summary:focus-visible {
 .prose code {
   font-family: var(--font-plex-mono), ui-monospace, monospace;
   font-size: 0.875em;
+  overflow-wrap: anywhere;
 }
 
 .prose :not(pre) > code {

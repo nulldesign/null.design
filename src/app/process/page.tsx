@@ -162,7 +162,7 @@ export default function ProcessPage() {
         }
       >
         {run ? (
-          <div className="max-w-[var(--measure)] text-sm">
+          <div className="max-w-[var(--measure)] text-sm wrap-anywhere">
             <div className="flex items-baseline justify-between border-b border-rule-strong pb-2">
               <span className="font-medium">{run.title}</span>
               <Stamp>{run.id}</Stamp>
